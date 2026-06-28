@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hammajang — EverQuest Legends Guild</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold:       #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim:   #7a5e24;
+    --parchment:  #f5efe0;
+    --ink:        #1a1610;
+    --ink-mid:    #3a2e1e;
+    --ink-soft:   #6b5c42;
+    --stone:      #2a2218;
+    --stone-mid:  #1e1a12;
+    --stone-dark: #120f09;
+    --teal:       #2a7a6a;
+    --teal-light: #4abba0;
+    --border:     rgba(201,168,76,0.25);
+    --border-mid: rgba(201,168,76,0.5);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--stone-dark);
+    color: var(--parchment);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(18,15,9,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.75rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: rgba(245,239,224,0.65);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-rune {
+    position: absolute;
+    font-size: clamp(200px, 40vw, 480px);
+    opacity: 0.03;
+    user-select: none;
+    pointer-events: none;
+    color: var(--gold);
+    line-height: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hero-crest {
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid var(--border-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(42px, 8vw, 80px);
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+
+  .hero-sub {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: clamp(16px, 2.5vw, 22px);
+    color: rgba(245,239,224,0.6);
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+
+  .badge {
+    font-size: 12px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    border: 0.5px solid;
+    letter-spacing: 0.03em;
+  }
+
+  .badge-gold  { background: rgba(201,168,76,0.12); color: var(--gold-light); border-color: rgba(201,168,76,0.4); }
+  .badge-teal  { background: rgba(42,122,106,0.15); color: var(--teal-light); border-color: rgba(42,122,106,0.4); }
+
+  .hero-cta {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--stone-dark);
+    background: var(--gold);
+    padding: 12px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s;
+    position: relative;
+  }
+
+  .hero-cta:hover { background: var(--gold-light); }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    font-size: 12px;
+    color: rgba(245,239,224,0.3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── SECTION SHARED ── */
+  section {
+    padding: 5rem 2rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    line-height: 1.2;
+  }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--border-mid);
+    margin: 0 auto 3rem;
+  }
+
+  /* ── CHARTER ── */
+  .charter-block {
+    border-left: 2px solid var(--gold-dim);
+    padding-left: 1.5rem;
+    font-family: 'IM Fell English', serif;
+    font-size: 18px;
+    line-height: 1.85;
+    color: rgba(245,239,224,0.85);
+  }
+
+  .charter-block em { color: var(--gold-light); font-style: italic; }
+
+  .charter-block p + p { margin-top: 1.25rem; }
+
+  /* ── TENETS ── */
+  .tenets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .tenet-card {
+    background: rgba(42,34,24,0.6);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+
+  .tenet-card:hover { border-color: var(--border-mid); }
+
+  .tenet-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    background: rgba(201,168,76,0.08);
+    border: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .tenet-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+  }
+
+  .tenet-card p {
+    font-size: 13px;
+    color: rgba(245,239,224,0.65);
+    line-height: 1.6;
+  }
+
+  /* ── WHAT WE DO ── */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+
+  .pillar {
+    background: rgba(42,34,24,0.4);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem 1rem;
+    text-align: center;
+  }
+
+  .pillar-icon { font-size: 28px; display: block; margin-bottom: 8px; }
+
+  .pillar h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+  }
+
+  .pillar p { font-size: 12px; color: rgba(245,239,224,0.55); line-height: 1.5; }
+
+  /* ── RECRUITMENT ── */
+  .recruit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .recruit-card {
+    background: rgba(42,34,24,0.5);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+  }
+
+  .recruit-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .recruit-card.yes h3 { color: var(--teal-light); }
+  .recruit-card.no  h3 { color: #c07070; }
+
+  .recruit-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .recruit-card ul li {
+    font-size: 13px;
+    color: rgba(245,239,224,0.65);
+    padding: 4px 0;
+    border-bottom: 0.5px solid rgba(201,168,76,0.08);
+    line-height: 1.5;
+  }
+
+  .recruit-card ul li:last-child { border-bottom: none; }
+
+  .recruit-card.yes li::before { content: "✦ "; color: var(--teal-light); font-size: 10px; }
+  .recruit-card.no  li::before { content: "✦ "; color: #c07070; font-size: 10px; }
+
+  /* ── LAUNCH BANNER ── */
+  .launch-banner {
+    background: rgba(201,168,76,0.07);
+    border: 0.5px solid var(--border-mid);
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .launch-banner .launch-date {
+    font-family: 'Cinzel', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .launch-banner .launch-label {
+    font-size: 13px;
+    color: rgba(245,239,224,0.5);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .launch-banner p {
+    font-size: 14px;
+    color: rgba(245,239,224,0.65);
+    margin-bottom: 1.25rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .footer-name {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .footer-motto {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: rgba(245,239,224,0.4);
+    margin-bottom: 1rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    color: rgba(245,239,224,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold-light); }
+
+  /* ── SECTION SEPARATOR ── */
+  .sep {
+    border: none;
+    border-top: 0.5px solid var(--border);
+    margin: 0;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+    section { padding: 3.5rem 1.25rem; }
+    .recruit-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Hammajang</a>
+  <ul class="nav-links">
+    <li><a href="#charter">Charter</a></li>
+    <li><a href="#tenets">Tenets</a></li>
+    <li><a href="#join">Join</a></li>
+    <li><a href="#launch">Launch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-rune" aria-hidden="true">⚔</div>
+  <div class="hero-crest" aria-hidden="true">🔨</div>
+  <h1>Hammajang</h1>
+  <p class="hero-sub">All mixed up and having a blast &mdash; an EverQuest Legends guild</p>
+  <div class="hero-badges">
+    <span class="badge badge-gold">EQ Legends</span>
+    <span class="badge badge-teal">Solo-friendly</span>
+    <span class="badge badge-teal">Raids welcome</span>
+    <span class="badge badge-gold">No meta required</span>
+  </div>
+  <a href="#join" class="hero-cta">Join the Guild</a>
+  <span class="hero-scroll-hint">↓ Scroll to learn more</span>
+</div>
+
+<hr class="sep">
+
+<!-- CHARTER -->
+<section id="charter">
+  <p class="section-eyebrow">Who we are</p>
+  <h2 class="section-title">The Charter</h2>
+  <div class="charter-block">
+    <p><em>Hammajang</em> — in the islands of Hawaiʻi, this word means all mixed up, in disarray, a beautiful mess. And that is exactly what we are.</p>
+    <p>We are the warriors who rolled a Froglok Bard/Necromancer/Paladin because it sounded fun. We are the wizards who forget to use their best spell because they were busy watching the scenery in Lavastorm. We show up to raids in gear we enchanted for vibes, not math.</p>
+    <p>Play <em>your</em> legend. Not theirs.</p>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- TENETS -->
+<section id="tenets">
+  <p class="section-eyebrow">How we play</p>
+  <h2 class="section-title">Guild Tenets</h2>
+  <div class="tenets-grid">
+    <div class="tenet-card">
+      <div class="tenet-icon" aria-hidden="true">😄</div>
+      <div>
+        <h3>Fun over meta</h3>
+        <p>If your build makes you smile, it's the right build. We don't gatekeep class combos or gear choices. Play the fantasy, not the spreadsheet.</p>
+      </div>
+    </div>
+    <div class="tenet-card">
+      <div class="tenet-icon" aria-hidden="true">⚔️</div>
+      <div>
+        <h3>Solo or together, both are good</h3>
+        <p>EQ Legends is built for both. Go adventuring alone through Norrath all week, then join us for a raid on the weekend. No pressure either way.</p>
+      </div>
+    </div>
+    <div class="tenet-card">
+      <div class="tenet-icon" aria-hidden="true">🛡️</div>
+      <div>
+        <h3>Zero try-hard energy</h3>
+        <p>Wiped on a raid? We laugh, we res, we try again. No post-mortem spreadsheets. No "you should have been a Cleric."</p>
+      </div>
+    </div>
+    <div class="tenet-card">
+      <div class="tenet-icon" aria-hidden="true">🤙</div>
+      <div>
+        <h3>Aloha is non-negotiable</h3>
+        <p>Aloha means hello, goodbye, and love all at once — we bring that same spirit to Norrath. New to EQ? Welcome home. Veterans: share what you know, lift people up, leave no one behind.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- WHAT WE DO -->
+<section>
+  <p class="section-eyebrow">Our adventures</p>
+  <h2 class="section-title">What We Do</h2>
+  <div class="pillars">
+    <div class="pillar">
+      <span class="pillar-icon" aria-hidden="true">🗺️</span>
+      <h3>Explore Norrath</h3>
+      <p>Zone runs, lore hunts, and finding corners of the world no one's mapped yet.</p>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon" aria-hidden="true">⚔️</span>
+      <h3>Casual raids</h3>
+      <p>Group content when the crew is around — no mandatory attendance, just good times.</p>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon" aria-hidden="true">🎲</span>
+      <h3>Wild builds</h3>
+      <p>560 class combos and we plan to try all the weird ones.</p>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon" aria-hidden="true">🏝️</span>
+      <h3>Good vibes</h3>
+      <p>Hawaiian-rooted, island-paced. We enjoy the journey more than the destination.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- JOIN -->
+<section id="join">
+  <p class="section-eyebrow">Recruitment</p>
+  <h2 class="section-title">Who We're Looking For</h2>
+  <div class="recruit-grid">
+    <div class="recruit-card yes">
+      <h3>✦ You'll fit right in if...</h3>
+      <ul>
+        <li>You rolled a class because the name sounded cool</li>
+        <li>You stop to read zone lore</li>
+        <li>You've died laughing at a wipe</li>
+        <li>You play on your own schedule</li>
+        <li>You're new to EQ or just returning</li>
+      </ul>
+    </div>
+    <div class="recruit-card no">
+      <h3>✦ Not our scene if...</h3>
+      <ul>
+        <li>You critique others' builds unprompted</li>
+        <li>Losing feels personal</li>
+        <li>You need a strict raid schedule</li>
+        <li>Perfection matters more than fun</li>
+        <li>You can't handle a wipe with a smile</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- LAUNCH -->
+<section id="launch">
+  <div class="launch-banner">
+    <span class="launch-date">July 28, 2026</span>
+    <span class="launch-label">EverQuest Legends Launch Day</span>
+    <p>Pre-orders are open now at everquestlegends.com — grab your name reservation and get into the beta before launch.</p>
+    <a href="https://www.everquestlegends.com" class="hero-cta" target="_blank" rel="noopener">Pre-order EQ Legends →</a>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-name">Hammajang</p>
+  <p class="footer-motto">"Play what is fun. The rest takes care of itself."</p>
+  <ul class="footer-links">
+    <li><a href="#charter">Charter</a></li>
+    <li><a href="#tenets">Tenets</a></li>
+    <li><a href="#join">Join</a></li>
+    <li><a href="https://www.everquestlegends.com" target="_blank" rel="noopener">EQ Legends</a></li>
+  </ul>
+</footer>
+
+</body>
+</html>
